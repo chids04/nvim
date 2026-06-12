@@ -39,8 +39,7 @@ return {
       "toml",
       "bash",
     },
-    -- Install missing parsers automatically when you open a new filetype.
-    auto_install = true,
+    auto_install = false,
     -- Accurate, fast highlighting.
     highlight = { enable = true },
     -- Treesitter-based `=` indentation.

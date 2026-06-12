@@ -19,7 +19,13 @@ return {
     "nvim-treesitter/nvim-treesitter",
     "nvim-tree/nvim-web-devicons",
   },
-  opts = {}, -- sane defaults: render in normal mode, raw on the cursor line
+  opts = {
+    overrides = {
+      buftype = {
+        nofile = { enabled = false },
+      },
+    },
+  },
   keys = {
     {
       "<leader>um",
