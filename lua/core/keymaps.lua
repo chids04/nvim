@@ -30,6 +30,15 @@ map("n", "<S-k>", "<C-w>k", { desc = "Go to upper window" })
 map("n", "<S-l>", "<C-w>l", { desc = "Go to right window" })
 
 -- ---------------------------------------------------------------------------
+-- Window resizing: Ctrl-arrows + <leader>w= to equalize
+-- ---------------------------------------------------------------------------
+map("n", "<C-->",   "<C-w><", { desc = "Window narrower" })
+map("n", "<C-=>",   "<C-w>>", { desc = "Window wider" })
+map("n", "<C-S-=>", "<C-w>+", { desc = "Window taller" })
+map("n", "<C-S-->", "<C-w>-", { desc = "Window shorter" })
+map("n", "<leader>w=", "<C-w>=", { desc = "Equalize windows" })
+
+-- ---------------------------------------------------------------------------
 -- Clipboard: cmd-c / cmd-v  (macOS)
 -- ---------------------------------------------------------------------------
 -- Because `clipboard = "unnamedplus"` is set, normal `y`/`p` already use the
