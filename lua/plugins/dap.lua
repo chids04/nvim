@@ -60,6 +60,24 @@ return {
       dapui.close()
     end
 
+    -- Arrow keys mirror step direction: ↓ over, → into, ← out, ↑ restart frame.
+    -- Bound only while a debug session is active so normal cursor movement
+    -- isn't hijacked outside of debugging.
+    local function bind_step_keys()
+      vim.keymap.set("n", "<Down>",  dap.step_over,     { desc = "DAP: Step over" })
+      vim.keymap.set("n", "<Right>", dap.step_into,     { desc = "DAP: Step into" })
+      vim.keymap.set("n", "<Left>",  dap.step_out,      { desc = "DAP: Step out" })
+      vim.keymap.set("n", "<Up>",    dap.restart_frame, { desc = "DAP: Restart frame" })
+    end
+    local function unbind_step_keys()
+      for _, lhs in ipairs({ "<Down>", "<Right>", "<Left>", "<Up>" }) do
+        pcall(vim.keymap.del, "n", lhs)
+      end
+    end
+    dap.listeners.after.event_initialized["arrow_step_keys"] = bind_step_keys
+    dap.listeners.before.event_terminated["arrow_step_keys"] = unbind_step_keys
+    dap.listeners.before.event_exited["arrow_step_keys"] = unbind_step_keys
+
     -- Breakpoint sign.
     vim.fn.sign_define("DapBreakpoint", { text = "●", texthl = "DiagnosticError" })
 
