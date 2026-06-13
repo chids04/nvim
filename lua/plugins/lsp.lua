@@ -94,6 +94,22 @@ return {
       },
     })
 
+    -- clangd: enable background indexing so header→source `gd` works and so
+    -- code actions like "Define <func> in source file" surface in headers.
+    -- Project still needs a `compile_commands.json` at the root — see
+    -- docs/lsp.md for how to generate one (CMake / Bear / compile_flags.txt).
+    vim.lsp.config("clangd", {
+      cmd = {
+        "clangd",
+        "--background-index", -- index every TU so header→source jumps work
+        "--clang-tidy", -- inline lint diagnostics
+        "--header-insertion=iwyu", -- conservative include suggestions
+        "--completion-style=detailed",
+        "--function-arg-placeholders",
+        "--offset-encoding=utf-16", -- match Neovim's default; silences a warning
+      },
+    })
+
     vim.lsp.config("lua_ls", {
       settings = {
         Lua = {

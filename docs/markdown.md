@@ -20,17 +20,15 @@ installed.
   plugin (markdown-preview.nvim) — intentionally not included to stay minimal.
 - `:checkhealth render-markdown` verifies the parsers and icons are present.
 
-## Known issues / workarounds
+## Notes on rendering scope
 
-### `attempt to call method 'range' (a nil value)` on Neovim 0.12
+`lua/plugins/render-markdown.lua` disables rendering for `buftype=nofile`
+(`overrides.buftype.nofile = { enabled = false }`). LSP hover windows use
+`nofile`, and there's no value in styling a transient popup, so we skip them.
 
-nvim-treesitter's query directive handlers don't nil-check captures, but
-Neovim 0.12 allows optional captures in injection queries to be nil. When
-render-markdown triggers treesitter injection parsing on a markdown buffer, this
-causes a crash in `query_predicates.lua`.
+## Treesitter
 
-**Workaround** (in `lua/plugins/render-markdown.lua`): disable rendering for
-`buftype=nofile` via `overrides.buftype.nofile = { enabled = false }`. LSP
-hover windows use `nofile`, so this prevents render-markdown from triggering
-treesitter injection parsing there. Remove once nvim-treesitter ships a
-nil-guard upstream.
+Parsers are managed by [arborist.nvim](https://github.com/arborist-ts/arborist.nvim)
+(`lua/plugins/arborist.lua`), which uses Neovim 0.12's built-in
+`vim.treesitter` for highlighting. nvim-treesitter (archived) is no longer
+used.

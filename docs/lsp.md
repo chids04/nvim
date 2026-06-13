@@ -53,6 +53,37 @@ vim.lsp.config("pyright", {
 })
 ```
 
+## C / C++: generate `compile_commands.json`
+
+clangd needs a `compile_commands.json` at the project root for cross-file
+features to work — header→source `gd`, "Define `<func>` in source file" code
+actions, accurate diagnostics across translation units. Without it, jumps and
+refactors only work inside a single file's translation unit.
+
+- **CMake:** add `set(CMAKE_EXPORT_COMPILE_COMMANDS ON)` to the top-level
+  `CMakeLists.txt` (or pass `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` to `cmake`).
+  The file lands in your build dir; symlink it to the project root:
+
+  ```
+  ln -s build/compile_commands.json .
+  ```
+
+- **Make / arbitrary build:** `brew install bear`, then `bear -- make`. Bear
+  intercepts the build and writes `compile_commands.json` in the cwd.
+
+- **Single-file scratch code:** drop a `compile_flags.txt` next to the
+  source listing flags one per line, e.g.:
+
+  ```
+  -std=c++20
+  -Wall
+  -I./include
+  ```
+
+Once present, `:LspRestart clangd` (or restart Neovim). clangd indexes in the
+background — the first index takes 10–30s on a medium project, subsequent
+jumps are instant.
+
 ## Useful commands
 
 - `:Mason` — UI to view/install/update/remove servers and adapters.
