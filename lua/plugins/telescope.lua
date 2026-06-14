@@ -17,20 +17,19 @@ return {
   keys = {
     -- ---- <leader>f : FIND group (files + words) -------------------------
     -- Honors "telescope for file and word search under space-f".
-    -- <leader>f alone opens find_files (most common); variants under <leader>f*
-    { "<leader>f", "<cmd>Telescope find_files<CR>", desc = "Find files" },
-    { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Find files" },
-    { "<leader>fw", "<cmd>Telescope live_grep<CR>", desc = "Find word (grep)" },
-    { "<leader>fb", "<cmd>Telescope buffers<CR>", desc = "Find buffer" },
-    { "<leader>fd", "<cmd>Telescope diagnostics<CR>", desc = "Find diagnostics" },
-    { "<leader>fr", "<cmd>Telescope resume<CR>", desc = "Resume last search" },
-    { "<leader>fh", "<cmd>Telescope help_tags<CR>", desc = "Find help" },
-    { "<leader>fo", "<cmd>Telescope oldfiles<CR>", desc = "Find recent file" },
+    { "<leader>ff", "<cmd>Telescope find_files<CR>",           desc = "Find files" },
+    { "<leader>fw", "<cmd>Telescope live_grep<CR>",            desc = "Find word (grep)" },
+    { "<leader>fb", "<cmd>Telescope buffers<CR>",              desc = "Find buffer" },
+    { "<leader>fd", "<cmd>Telescope diagnostics<CR>",          desc = "Find diagnostics" },
+    { "<leader>fr", "<cmd>Telescope resume<CR>",               desc = "Resume last search" },
+    { "<leader>fh", "<cmd>Telescope help_tags<CR>",            desc = "Find help" },
+    { "<leader>fo", "<cmd>Telescope oldfiles<CR>",             desc = "Find recent file" },
+    { "<leader>fs", "<cmd>Telescope lsp_document_symbols<CR>", desc = "Find symbols in buffer" },
     -- Grep the word under the cursor.
-    { "<leader>fW", "<cmd>Telescope grep_string<CR>", desc = "Find word under cursor" },
+    { "<leader>fW", "<cmd>Telescope grep_string<CR>",          desc = "Find word under cursor" },
 
     -- ---- <leader>u : UI group (theme picker) ----------------------------
-    { "<leader>ut", "<cmd>Telescope colorscheme<CR>", desc = "Pick theme (live preview)" },
+    { "<leader>ut", "<cmd>Telescope colorscheme<CR>",          desc = "Pick theme (live preview)" },
   },
   -- `opts` is a function so it's evaluated when telescope LOADS (not when this
   -- spec file is read), which is required for the `require("telescope.actions")`

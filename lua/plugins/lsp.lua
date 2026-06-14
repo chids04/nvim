@@ -19,12 +19,12 @@
 
 -- Servers to install + enable. Names are nvim-lspconfig server names.
 local servers = {
-  "zls", -- Zig
+  "zls",           -- Zig
   "rust_analyzer", -- Rust
-  "clangd", -- C / C++
-  "vtsls", -- TypeScript / JavaScript
-  "gopls", -- Go
-  "lua_ls", -- Lua (for editing this config)
+  "clangd",        -- C / C++
+  "vtsls",         -- TypeScript / JavaScript
+  "gopls",         -- Go
+  "lua_ls",        -- Lua (for editing this config)
 }
 
 -- Debug adapters to install via Mason (used by lua/plugins/dap.lua).
@@ -70,14 +70,22 @@ return {
     -- Capabilities: tell servers what our completion engine (blink) supports.
     -- Applied to ALL servers via the "*" pseudo-config.
     -- ---------------------------------------------------------------------
+    --
+    local capabilities = require("blink.cmp").get_lsp_capabilities()
+
     vim.lsp.config("*", {
-      capabilities = require("blink.cmp").get_lsp_capabilities(),
+      capabilities = capabilities,
     })
 
     -- ---------------------------------------------------------------------
     -- Per-server settings (mirrors your Zed config). These merge on top of
     -- the base configs shipped by nvim-lspconfig.
     -- ---------------------------------------------------------------------
+    --
+    --
+
+    vim.lsp.enable('dartls')
+
     vim.lsp.config("zls", {
       settings = {
         zls = {
@@ -87,12 +95,12 @@ return {
       },
     })
 
-    vim.lsp.config("vtsls", {
+    vim.lsp.config({
       settings = {
         typescript = { updateImportsOnFileMove = { enabled = "always" } },
         javascript = { updateImportsOnFileMove = { enabled = "always" } },
       },
-    })
+    }, "vtsls")
 
     -- clangd: enable background indexing so header→source `gd` works and so
     -- code actions like "Define <func> in source file" surface in headers.
@@ -101,8 +109,8 @@ return {
     vim.lsp.config("clangd", {
       cmd = {
         "clangd",
-        "--background-index", -- index every TU so header→source jumps work
-        "--clang-tidy", -- inline lint diagnostics
+        "--background-index",      -- index every TU so header→source jumps work
+        "--clang-tidy",            -- inline lint diagnostics
         "--header-insertion=iwyu", -- conservative include suggestions
         "--completion-style=detailed",
         "--function-arg-placeholders",
@@ -123,32 +131,11 @@ return {
     -- ---------------------------------------------------------------------
     -- Compact hover/signature popups.
     -- ---------------------------------------------------------------------
-    -- Servers like clangd pad their markdown with blank lines (e.g. a blank
-    -- row after the heading and around the `---` rule). Inside a bordered
-    -- float those blank rows read as a thick top/bottom margin, while the
-    -- left/right edges sit tight against the text. We wrap the shared float
-    -- builder to: (1) default to a thin single border, and (2) drop blank
-    -- lines that are OUTSIDE ``` code fences — so vertical padding matches the
-    -- tight left/right edges. Code blocks keep their internal blank lines.
     local orig_open = vim.lsp.util.open_floating_preview
-    function vim.lsp.util.open_floating_preview(contents, syntax, opts)
+    function vim.lsp.util.open_floating_preview(contents, syntax, opts, ...)
       opts = opts or {}
-      opts.border = opts.border or "single"
-      opts.max_width = opts.max_width or 90
-      opts.max_height = opts.max_height or 25
-      if syntax == "markdown" then
-        local cleaned, in_fence = {}, false
-        for _, line in ipairs(contents) do
-          if line:match("^%s*```") then
-            in_fence = not in_fence
-          end
-          if in_fence or not line:match("^%s*$") then
-            cleaned[#cleaned + 1] = line
-          end
-        end
-        contents = cleaned
-      end
-      return orig_open(contents, syntax, opts)
+      opts.border = "rounded"
+      return orig_open(contents, syntax, opts, ...)
     end
 
     -- ---------------------------------------------------------------------
@@ -170,7 +157,7 @@ return {
         -- above (border defaults to "single"; set "none" there for no frame).
         nmap("gh", vim.lsp.buf.hover, "Hover docs (gh again to scroll w/ j/k)")
         nmap("g.", vim.lsp.buf.code_action, "Code action") -- requirement
-        nmap("grn", vim.lsp.buf.rename, "Rename symbol") -- requirement (also native)
+        nmap("grn", vim.lsp.buf.rename, "Rename symbol")   -- requirement (also native)
         nmap("gd", vim.lsp.buf.definition, "Go to definition")
         nmap("gD", vim.lsp.buf.declaration, "Go to declaration")
         nmap("grr", vim.lsp.buf.references, "References")

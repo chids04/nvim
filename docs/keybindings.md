@@ -20,6 +20,8 @@ the full list of buffer-local mappings. Every binding in this config has a
 | `gh` | n | Hover docs. Press `gh` **again** to enter the popup, then `j/k` scroll, `q` closes |
 | `<A-t>` | n, t | Toggle floating terminal (centered) |
 | `<S-h/j/k/l>` | n | Move to left / down / up / right window |
+| `<C-S-Left/Right/Up/Down>` | n | Resize window narrower / wider / taller / shorter |
+| `<leader>w=` | n | Equalize windows |
 | `<leader>e` / `<D-b>` | n | Toggle file explorer (left panel) — `cmd-b` |
 | `jk` | i | Exit insert mode |
 | `<leader>tr` | n | Run a task (picker) |
