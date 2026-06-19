@@ -20,7 +20,22 @@ return {
   "folke/persistence.nvim",
   -- Load before buffers so the session is captured/saved on exit.
   event = "BufReadPre",
-  opts = {}, -- defaults: stdpath("state")/sessions, keyed by directory
+  opts = {
+    -- Save/restore local buffer options (especially filetype) so restored
+    -- buffers keep their syntax highlighting and other buffer-local settings.
+    options = {
+      "buffers",
+      "curdir",
+      "folds",
+      "globals",
+      "help",
+      "localoptions",
+      "skiprtp",
+      "tabpages",
+      "winpos",
+      "winsize",
+    },
+  },
   keys = {
     {
       "<leader>qs",

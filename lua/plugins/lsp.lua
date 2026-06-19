@@ -71,21 +71,14 @@ return {
     -- Applied to ALL servers via the "*" pseudo-config.
     -- ---------------------------------------------------------------------
     --
-    local capabilities = require("blink.cmp").get_lsp_capabilities()
-
     vim.lsp.config("*", {
-      capabilities = capabilities,
+      capabilities = require("blink.cmp").get_lsp_capabilities(),
     })
 
     -- ---------------------------------------------------------------------
     -- Per-server settings (mirrors your Zed config). These merge on top of
     -- the base configs shipped by nvim-lspconfig.
     -- ---------------------------------------------------------------------
-    --
-    --
-
-    vim.lsp.enable('dartls')
-
     vim.lsp.config("zls", {
       settings = {
         zls = {
@@ -95,12 +88,14 @@ return {
       },
     })
 
-    vim.lsp.config({
+    vim.lsp.enable("dartls")
+
+    vim.lsp.config("vtsls", {
       settings = {
         typescript = { updateImportsOnFileMove = { enabled = "always" } },
         javascript = { updateImportsOnFileMove = { enabled = "always" } },
       },
-    }, "vtsls")
+    })
 
     -- clangd: enable background indexing so header→source `gd` works and so
     -- code actions like "Define <func> in source file" surface in headers.
