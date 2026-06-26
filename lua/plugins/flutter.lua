@@ -6,4 +6,12 @@ return {
     'stevearc/dressing.nvim', -- optional for vim.ui.select
   },
   config = true,
+
+  opts = {
+    debugger = {
+      enabled = true,
+      exception_breakpoints = {},
+      evaluate_to_string_in_debug_views = true,
+    }
+  }
 }

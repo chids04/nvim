@@ -102,6 +102,12 @@ folder's buffers/layout. See [sessions.md](sessions.md).
 | `<leader>ql` | Restore last session |
 | `<leader>qd` | Don't save the current session |
 
+## Git — `<leader>g`
+
+| Key | Mode | Action |
+|---|---|---|
+| `<leader>gg` | n, t | Toggle [lazygit](https://github.com/jesseduffield/lazygit) in a floating terminal |
+
 ## UI / toggles — `<leader>u`
 
 | Key | Action |

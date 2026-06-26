@@ -20,6 +20,7 @@ return {
   "folke/persistence.nvim",
   -- Load before buffers so the session is captured/saved on exit.
   event = "BufReadPre",
+
   opts = {
     -- Save/restore local buffer options (especially filetype) so restored
     -- buffers keep their syntax highlighting and other buffer-local settings.
@@ -62,7 +63,9 @@ return {
         -- argc() == 0 means `nvim` was opened without naming a file.
         -- Also skip if stdin was piped in.
         if vim.fn.argc() == 0 and not vim.g.started_with_stdin then
-          require("persistence").load()
+          vim.schedule(function()
+            require("persistence").load()
+          end)
         end
       end,
     })
