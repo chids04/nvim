@@ -11,6 +11,9 @@
 
 local map = vim.keymap.set
 
+-- execute line under cursor
+map('n', '<leader>x', ':exec "!" . getline(".")<CR>', { desc = 'Run line in shell' })
+
 -- ---------------------------------------------------------------------------
 -- Insert-mode escape
 -- ---------------------------------------------------------------------------
@@ -32,10 +35,10 @@ map("n", "<S-l>", "<C-w>l", { desc = "Go to right window" })
 -- ---------------------------------------------------------------------------
 -- Window resizing: Ctrl-Shift-arrows + <leader>w= to equalize
 -- ---------------------------------------------------------------------------
-map("n", "<C-S-Left>",  "<C-w><", { desc = "Window narrower" })
+map("n", "<C-S-Left>", "<C-w><", { desc = "Window narrower" })
 map("n", "<C-S-Right>", "<C-w>>", { desc = "Window wider" })
-map("n", "<C-S-Up>",    "<C-w>+", { desc = "Window taller" })
-map("n", "<C-S-Down>",  "<C-w>-", { desc = "Window shorter" })
+map("n", "<C-S-Up>", "<C-w>+", { desc = "Window taller" })
+map("n", "<C-S-Down>", "<C-w>-", { desc = "Window shorter" })
 map("n", "<leader>w=", "<C-w>=", { desc = "Equalize windows" })
 
 -- ---------------------------------------------------------------------------

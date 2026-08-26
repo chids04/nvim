@@ -52,7 +52,11 @@ return {
     },
 
     -- Signature help as you type (your Zed `auto_signature_help`).
-    signature = { enabled = true },
+    -- Re-request it after each parameter character, not only at `(` or `,`.
+    signature = {
+      enabled = true,
+      trigger = { show_on_keyword = true },
+    },
 
     -- Completion sources, in priority order.
     sources = {

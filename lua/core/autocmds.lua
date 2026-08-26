@@ -11,6 +11,19 @@ local function augroup(name)
 end
 
 -- ---------------------------------------------------------------------------
+-- Keep mouse events available to tmux/the terminal (especially over SSH).
+-- Defer until startup finishes in case a plugin enables Neovim's mouse.
+-- ---------------------------------------------------------------------------
+vim.api.nvim_create_autocmd("VimEnter", {
+  group = augroup("disable_mouse"),
+  callback = function()
+    vim.schedule(function()
+      vim.opt.mouse = ""
+    end)
+  end,
+})
+
+-- ---------------------------------------------------------------------------
 -- Highlight yanked text briefly (visual confirmation of what was copied).
 -- ---------------------------------------------------------------------------
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -80,6 +93,25 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     if mark[1] > 0 and mark[1] <= line_count then
       pcall(vim.api.nvim_win_set_cursor, 0, mark)
     end
+  end,
+})
+
+-- ---------------------------------------------------------------------------
+-- Reload files changed by external tools.
+-- ---------------------------------------------------------------------------
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+  group = augroup("check_external_changes"),
+  callback = function()
+    if vim.fn.mode() ~= "c" then
+      vim.cmd("checktime")
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+  group = augroup("external_file_changed"),
+  callback = function()
+    vim.notify("File changed on disk. Buffer reloaded.", vim.log.levels.INFO)
   end,
 })
 

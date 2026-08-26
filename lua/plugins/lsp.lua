@@ -25,6 +25,8 @@ local servers = {
   "vtsls",         -- TypeScript / JavaScript
   "gopls",         -- Go
   "lua_ls",        -- Lua (for editing this config)
+  "pyright",
+  "jsonls",
 }
 
 -- Debug adapters to install via Mason (used by lua/plugins/dap.lua).
@@ -75,6 +77,15 @@ return {
       capabilities = require("blink.cmp").get_lsp_capabilities(),
     })
 
+    vim.lsp.config("pyright", {
+      settings = {
+        python = {
+          venvPath = ".",
+          venv = ".venv",
+        },
+      },
+    })
+
     -- ---------------------------------------------------------------------
     -- Per-server settings (mirrors your Zed config). These merge on top of
     -- the base configs shipped by nvim-lspconfig.
@@ -83,7 +94,6 @@ return {
       settings = {
         zls = {
           -- Build-on-save diagnostics (your Zed `enable_build_on_save`).
-          enable_build_on_save = true,
         },
       },
     })
