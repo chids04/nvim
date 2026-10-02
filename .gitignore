@@ -1,7 +1,11 @@
 # macOS noise
 .DS_Store
 
-# Nothing else is ignored on purpose:
+# Local dependencies and runtime logs
+node_modules/
+.nvimlog
+
+# Shared configuration:
 #  • lazy-lock.json IS committed (pins exact plugin versions for reproducibility).
 #  • Your selected theme is stored OUTSIDE this repo (in Neovim's data dir),
 #    so each machine keeps its own theme without polluting git.

@@ -11,19 +11,6 @@ local function augroup(name)
 end
 
 -- ---------------------------------------------------------------------------
--- Keep mouse events available to tmux/the terminal (especially over SSH).
--- Defer until startup finishes in case a plugin enables Neovim's mouse.
--- ---------------------------------------------------------------------------
-vim.api.nvim_create_autocmd("VimEnter", {
-  group = augroup("disable_mouse"),
-  callback = function()
-    vim.schedule(function()
-      vim.opt.mouse = ""
-    end)
-  end,
-})
-
--- ---------------------------------------------------------------------------
 -- Highlight yanked text briefly (visual confirmation of what was copied).
 -- ---------------------------------------------------------------------------
 vim.api.nvim_create_autocmd("TextYankPost", {

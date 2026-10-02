@@ -16,11 +16,13 @@
 -- the local leader.
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
-
+vim.g.markdown_fenced_languages = {
+  "ts=typescript"
+}
 -- Core, dependency-free configuration.
-require("core.options") -- vim.opt settings
-require("core.keymaps") -- global key mappings
-require("core.autocmds") -- autocommands (format on save, etc.)
+require("core.options")    -- vim.opt settings
+require("core.keymaps")    -- global key mappings
+require("core.autocmds")   -- autocommands (format on save, etc.)
 require("core.statusline") -- minimal native statusline
 
 -- Plugin manager. This is the only place that talks to lazy.nvim; it in turn

@@ -11,6 +11,11 @@
 
 local map = vim.keymap.set
 
+map("n", "<leader>R", function()
+  dofile(vim.fn.stdpath("config") .. "/lua/core/keymaps.lua")
+  vim.notify("Keymaps reloaded")
+end, { desc = "Reload keymaps" })
+
 -- execute line under cursor
 map('n', '<leader>x', ':exec "!" . getline(".")<CR>', { desc = 'Run line in shell' })
 
@@ -31,6 +36,11 @@ map("n", "<S-h>", "<C-w>h", { desc = "Go to left window" })
 map("n", "<S-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<S-k>", "<C-w>k", { desc = "Go to upper window" })
 map("n", "<S-l>", "<C-w>l", { desc = "Go to right window" })
+
+-- ---------------------------------------------------------------------------
+-- Buffer navigation
+-- ---------------------------------------------------------------------------
+map("n", "<Tab>", "<C-^>")
 
 -- ---------------------------------------------------------------------------
 -- Window resizing: Ctrl-Shift-arrows + <leader>w= to equalize

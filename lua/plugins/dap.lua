@@ -92,6 +92,21 @@ return {
         args = { "--port", "${port}" },
       },
     }
+    -- Apply to every CodeLLDB session, including launch.json configurations.
+    dap.listeners.on_config["zig_init_commands"] = function(config)
+      if config.type ~= "codelldb" then
+        return config
+      end
+
+      config = vim.deepcopy(config)
+      config.initCommands = config.initCommands or {}
+      local command = "command source /Users/c/.lldbinit"
+      if not vim.tbl_contains(config.initCommands, command) then
+        table.insert(config.initCommands, 1, command)
+      end
+      return config
+    end
+
     -- One shared launch config: prompt for the executable to debug.
     local lldb = {
       {

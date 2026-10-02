@@ -27,6 +27,9 @@ local servers = {
   "lua_ls",        -- Lua (for editing this config)
   "pyright",
   "jsonls",
+  "tsgo",
+  "denols",
+  "sourcekit",
 }
 
 -- Debug adapters to install via Mason (used by lua/plugins/dap.lua).
@@ -94,6 +97,7 @@ return {
       settings = {
         zls = {
           -- Build-on-save diagnostics (your Zed `enable_build_on_save`).
+          enable_build_on_save = true,
         },
       },
     })
@@ -198,8 +202,7 @@ return {
           nmap("<D-;>", switch_source_header, "Switch source/header")
         end
 
-        -- Inlay hints on by default (toggle with <leader>uh). Your Zed config
-        -- shows hints on a modifier press; Neovim does an explicit toggle.
+        -- Inlay hints are on by default (toggle with <leader>uh).
         if client and client.supports_method("textDocument/inlayHint") then
           vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
           nmap("<leader>uh", function()
