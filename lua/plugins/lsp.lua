@@ -22,7 +22,6 @@ local servers = {
   "zls",           -- Zig
   "rust_analyzer", -- Rust
   "clangd",        -- C / C++
-  "vtsls",         -- TypeScript / JavaScript
   "gopls",         -- Go
   "lua_ls",        -- Lua (for editing this config)
   "pyright",

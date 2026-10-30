@@ -3,8 +3,7 @@
 Markdown is rendered **in the buffer** by
 [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)
 — styled headings, bullets, tables, fenced code blocks, checkboxes and
-callouts. No browser, no build step; it uses the treesitter parsers already
-installed.
+callouts. No browser or build step is needed.
 
 ## How it behaves
 
@@ -15,10 +14,12 @@ installed.
 
 ## Notes
 
-- Works offline and is fully portable (no Node/browser dependency).
+- On first use, run `:Lazy sync` while online to install the plugin and its
+  dependency.
+- Works without a Node/browser dependency.
 - For full GitHub-style preview with images in a browser, you'd add a separate
   plugin (markdown-preview.nvim) — intentionally not included to stay minimal.
-- `:checkhealth render-markdown` verifies the parsers and icons are present.
+- `:checkhealth render-markdown` checks the plugin setup and dependencies.
 
 ## Notes on rendering scope
 
@@ -29,6 +30,5 @@ installed.
 ## Treesitter
 
 Parsers are managed by [arborist.nvim](https://github.com/arborist-ts/arborist.nvim)
-(`lua/plugins/arborist.lua`), which uses Neovim 0.12's built-in
-`vim.treesitter` for highlighting. nvim-treesitter (archived) is no longer
-used.
+(`lua/plugins/arborist.lua`). Rendered decoration relies on a working Markdown
+parser in your Neovim treesitter setup.
